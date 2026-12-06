@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PasswordManager.Api.Database;
-using Microsoft.AspNetCore.Identity;
 using PasswordManager.Api.Common;
 using PasswordManager.Api.Controllers;
 using PasswordManager.DTOs.Auth;
@@ -33,7 +32,7 @@ public class AuthController(
         Response.Cookies.Append(RefreshCookie, refreshToken, new CookieOptions
         {
             HttpOnly = true,
-            Secure = false, // nur für test umgebung in produktion auf true setzen
+            Secure = true,
             SameSite = SameSiteMode.Strict,
             Expires = new DateTimeOffset(expiresAt),
             Path = "/api/auth"
@@ -43,7 +42,7 @@ public class AuthController(
     private void DeleteRefreshCookie() => Response.Cookies.Delete(RefreshCookie, new CookieOptions
     {
         HttpOnly = true,
-        Secure = false, // nur für test umgebung in produktion auf true setzen
+        Secure = true,
         SameSite = SameSiteMode.Strict,
         Path = "/api/auth"
     });
